@@ -1,0 +1,34 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class RotateArrayForOnePosition {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k = k % n;
+        reverse(nums, 0, n - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, n - 1);
+    }
+    public void reverse(int[] nums, int l, int r){
+        while (l < r) {
+            int t = nums[l];
+            nums[l] = nums[r];
+            nums[r] = t;
+            l++;
+            r--;
+        }
+
+    }
+    public static void main(String[] args) {
+        RotateArrayForOnePosition sol = new RotateArrayForOnePosition();
+        Scanner scan=new Scanner(System.in);
+        int n= scan.nextInt();
+        int[] nums=new int[n];
+        for(int i=0;i<n;i++){
+            nums[i]= scan.nextInt();
+        }
+        int k= scan.nextInt();
+
+        sol.rotate(nums,k); // Output: [1, 2, 3, 4]
+    }
+}
